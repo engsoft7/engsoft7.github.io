@@ -1,39 +1,50 @@
 # Engsoft7
 
-**Engsoft7** desenvolve aplicativos e soluções digitais com foco em praticidade e simplicidade.
+**Engsoft7** desenvolve aplicativos Android e soluções digitais independentes.
 
-🌐 **Site oficial:** https://engsoft7.github.io/
+🌐 **Site oficial:** https://engsoft7.com.br/
 
-## Aplicativos
+## Aplicativos Android
 
 ### GPS Marcador de Pontos
+- **Google Play:** https://play.google.com/store/apps/details?id=com.engsoft7.gpspontos&hl=pt
+- **Manual:** https://engsoft7.github.io/GPS-marcador-de-pontos/
+- **Privacidade (PT):** https://engsoft7.github.io/GPS-marcador-de-pontos/privacidade.html
+- **Privacy policy (EN):** https://engsoft7.github.io/GPS-marcador-de-pontos/privacy.html
 
-Aplicativo Android para registrar e consultar pontos de interesse usando localização GPS.
+### CalcDroid
+- **Google Play:** https://play.google.com/store/apps/details?id=io.github.engsoft7.calcdroid
+- **Política de privacidade:** https://engsoft7.github.io/CalcDroid/privacy-policy.html
 
-- **Baixar na Google Play:** https://play.google.com/store/apps/details?id=com.engsoft7.gpspontos&hl=pt
-- **Documentação:** https://engsoft7.github.io/GPS-marcador-de-pontos/
-- **Política de privacidade (português):** https://engsoft7.github.io/GPS-marcador-de-pontos/privacidade.html
-- **Privacy policy (English):** https://engsoft7.github.io/GPS-marcador-de-pontos/privacy.html
+### AgroInteligência
+- **Google Play:** https://play.google.com/store/apps/details?id=com.agrointeligencia.app&hl=pt
+- **Plataforma web:** https://agro.engsoft7.com.br
+- **API:** https://api.engsoft7.com.br
+- **Código-fonte:** https://github.com/engsoft7/agrointeligencia
+- **DOI / versões arquivadas:** https://doi.org/10.5281/zenodo.21285918
 
-## Publicação do site
+## Estrutura deste repositório
 
-Este repositório publica o site principal da Engsoft7 pelo GitHub Pages.
+Este repositório publica o portal institucional da Engsoft7 pelo GitHub Pages, usando o domínio próprio **engsoft7.com.br**.
 
-- `index.html` — página inicial do site.
+- `index.html` — página inicial, apresentação dos produtos e metadados estruturados.
+- `sitemap.xml` — mapa do site para mecanismos de busca.
+- `robots.txt` — orientação de rastreamento e localização do sitemap.
 - `app-ads.txt` — declaração de vendedores autorizados para publicidade.
-- `favicon.ico`, `favicon.svg`, `apple-touch-icon.png`, `icon-*.png` — ícones do site (aba, favoritos e tela inicial).
-- `apps/` — ícones dos aplicativos exibidos na página (copiados dos projetos de cada app).
-- `site.webmanifest` — nome e ícones usados ao adicionar o site à tela inicial.
-- `README.md` — informações sobre o site e o aplicativo.
+- `favicon.ico`, `favicon.svg`, `apple-touch-icon.png`, `icon-*.png` — ícones do portal.
+- `apps/` — imagens dos aplicativos exibidas no portal.
+- `site.webmanifest` — metadados e ícones para instalação/atalho do site.
 
-O arquivo `app-ads.txt` deve estar disponível na raiz do domínio:
-https://engsoft7.github.io/app-ads.txt
+O arquivo de publicidade deve permanecer acessível na raiz do domínio:
+https://engsoft7.com.br/app-ads.txt
 
-## Links
+## Desenvolvimento
 
-- **Site:** https://engsoft7.github.io/
-- **Repositório:** https://github.com/engsoft7/engsoft7.github.io
-- **Documentação do aplicativo:** https://engsoft7.github.io/GPS-marcador-de-pontos/
+O portal é uma página estática e responsiva, publicada automaticamente pelo GitHub Pages a partir da branch `main`.
+
+## Contato
+
+maycon.engineer@gmail.com
 
 ---
 
