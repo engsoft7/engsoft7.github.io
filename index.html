@@ -3,10 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b1220">
-  <meta name="description" content="Engsoft7: aplicativos Android, ferramentas digitais e projetos independentes. Conheça GPS Marcador de Pontos, CalcDroid e AgroInteligência.">
+  <meta name="theme-color" content="#0b1220" id="theme-color-meta">
+  <meta name="description" content="Engsoft7 desenvolve aplicativos Android e soluções digitais independentes. Conheça GPS Marcador de Pontos, CalcDroid e AgroInteligência.">
+  <meta name="author" content="Engsoft7">
+  <meta name="color-scheme" content="dark light">
   <meta name="robots" content="index,follow,max-image-preview:large">
-  <title>Engsoft7 | Aplicativos Android e soluções digitais</title>
+  <title>Engsoft7 — Aplicativos Android e tecnologia útil</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="canonical" href="https://engsoft7.com.br/">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -88,6 +93,46 @@
       --radius: 20px;
     }
     * { box-sizing: border-box; }
+    :root { --glow: rgba(115,226,197,.13); --shadow: 0 18px 55px rgba(0,0,0,.18); --max: 1160px; }
+    body { font-family: "DM Sans", Inter, system-ui, sans-serif; }
+    h1,h2,h3,.brand { font-family: "Manrope", "DM Sans", sans-serif; }
+    .container { width: min(var(--max), calc(100% - 48px)); }
+    .hero { position: relative; isolation: isolate; padding-top: 104px; }
+    .hero::after { content: ""; position: absolute; z-index: -1; width: min(48vw,520px); aspect-ratio: 1; right: -7%; top: 6%; border-radius: 50%; background: radial-gradient(circle, var(--glow), transparent 68%); filter: blur(10px); pointer-events: none; }
+    .eyebrow { display: flex; align-items: center; gap: 10px; }
+    .eyebrow::before { content: ""; display: inline-block; width: 24px; height: 2px; border-radius: 2px; background: var(--accent); }
+    .brand { display: inline-flex; align-items: center; gap: 2px; }
+    .brand::before { content: "E"; display: grid; place-items: center; width: 34px; height: 34px; margin-right: 8px; border-radius: 10px; background: linear-gradient(145deg,var(--accent),#b0f3df); color: #07151a; font-size: 18px; font-weight: 900; }
+    .nav-links a { padding: 7px 0; transition: color .18s ease; }
+    .nav-links a:hover { color: var(--accent); }
+    .button { box-shadow: 0 8px 24px rgba(115,226,197,.12); }
+    .button.secondary { box-shadow: none; }
+    .card,.resource { box-shadow: var(--shadow); transition: transform .22s ease,border-color .22s ease,background .22s ease; }
+    .product-card:hover,.resource:hover { transform: translateY(-4px); border-color: rgba(115,226,197,.38); }
+    .product-icon { box-shadow: 0 8px 24px rgba(0,0,0,.2); }
+    .project-card { overflow: hidden; position: relative; }
+    .project-card::after { content: ""; position: absolute; width: 250px; height: 250px; right: -100px; bottom: -130px; border: 1px solid rgba(115,226,197,.14); border-radius: 50%; box-shadow: 0 0 0 28px rgba(115,226,197,.035),0 0 0 58px rgba(115,226,197,.025); pointer-events: none; }
+    .section-heading { position: relative; }
+    .section-heading h2 { font-size: clamp(1.9rem,4vw,2.5rem); }
+    .theme-toggle { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:38px; padding:7px 12px; border:1px solid var(--border); border-radius:11px; background:var(--surface); color:var(--text); font:600 .86rem "DM Sans",sans-serif; cursor:pointer; }
+    .theme-toggle:hover { border-color:var(--accent); }
+    body[data-theme="light"] { color-scheme:light; --bg:#f4f7f5; --surface:#fff; --surface2:#eaf2ee; --text:#14251e; --muted:#52665c; --accent:#087f62; --border:rgba(20,50,38,.14); --glow:rgba(8,127,98,.10); --shadow:0 16px 45px rgba(21,54,40,.08); background:radial-gradient(ellipse at 50% -15%,#d6eee4 0,transparent 48%),var(--bg); }
+    body[data-theme="light"] header { background:rgba(244,247,245,.92); }
+    body[data-theme="light"] .card { background:linear-gradient(155deg,#fff,#f6faf7); }
+    body[data-theme="light"] .project-card { background:linear-gradient(135deg,#e2f3eb,#fff 75%); }
+    body[data-theme="light"] .resource { background:rgba(255,255,255,.86); }
+    body[data-theme="light"] .button { color:#fff; background:#087f62; }
+    body[data-theme="light"] .button.secondary { color:var(--text); background:var(--surface2); }
+    body[data-theme="light"] .brand::before { color:#fff; background:linear-gradient(145deg,#087f62,#39b58e); }
+    @media (max-width:760px) {
+      .container { width:min(100% - 30px,560px); }
+      .hero { padding-top:64px; }
+      .hero::after { width:85vw; right:-28%; top:0; }
+      .nav-links { align-items:center; }
+      .theme-toggle { margin-top:2px; }
+    }
+    @media (prefers-reduced-motion:reduce) { .card,.resource,.nav-links a { transition:none!important; } .product-card:hover,.resource:hover { transform:none; } }
+
     html { scroll-behavior: smooth; scroll-padding-top: 105px; }
     body {
       margin: 0;
@@ -176,6 +221,7 @@
     <div class="container">
       <nav aria-label="Navegação principal">
         <a class="brand" href="#inicio" aria-label="Engsoft7 — início">Engsoft<span>7</span></a>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Alternar tema" aria-pressed="false">☀️ Tema claro</button>
         <div class="nav-links">
           <a href="#produtos">Aplicativos</a>
           <a href="#projetos">Projetos</a>
@@ -344,6 +390,28 @@
       <span><a class="text-link" href="https://github.com/engsoft7" target="_blank" rel="noopener noreferrer">GitHub</a> · <a class="text-link" href="https://play.google.com/store/apps/developer?id=Engsoft7&amp;hl=pt" target="_blank" rel="noopener noreferrer">Google Play</a> · <a class="text-link" href="mailto:maycon.engineer@gmail.com">Contato</a></span>
     </div>
   </footer>
-  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    (() => {
+      const root = document.body;
+      const button = document.getElementById("theme-toggle");
+      const meta = document.getElementById("theme-color-meta");
+      const saved = (() => { try { return localStorage.getItem("engsoft7-theme"); } catch { return null; } })();
+      const prefersLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
+      const apply = (theme) => {
+        const light = theme === "light";
+        root.dataset.theme = light ? "light" : "dark";
+        button.textContent = light ? "🌙 Tema escuro" : "☀️ Tema claro";
+        button.setAttribute("aria-pressed", String(light));
+        meta.setAttribute("content", light ? "#f4f7f5" : "#0b1220");
+      };
+      apply(saved || (prefersLight ? "light" : "dark"));
+      button.addEventListener("click", () => {
+        const next = root.dataset.theme === "light" ? "dark" : "light";
+        apply(next);
+        try { localStorage.setItem("engsoft7-theme", next); } catch {}
+      });
+    })();
+  </script>
 </body>
 </html>
