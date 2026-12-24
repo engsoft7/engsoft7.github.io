@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="Documentação e guia de uso do aplicativo GPS Marcador de Pontos, desenvolvido pela Engsoft7.">
+  <title>Documentação | GPS Marcador de Pontos — Engsoft7</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1220;
+      --surface: #111c2f;
+      --surface-soft: #142238;
+      --text: #f4f7fb;
+      --muted: #afbbce;
+      --accent: #68e0c0;
+      --border: rgba(255,255,255,.13);
+      --warning: #f4d58a;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background: radial-gradient(ellipse at 85% 0%, #20385a 0, transparent 38%), var(--bg);
+      font: 16px/1.7 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    a { color: var(--accent); }
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    .container { width: min(1080px, calc(100% - 36px)); margin-inline: auto; }
+    header { border-bottom: 1px solid var(--border); }
+    .topbar { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { color: var(--text); font-size: 1.35rem; font-weight: 850; text-decoration: none; letter-spacing: -.5px; }
+    .brand span { color: var(--accent); }
+    nav { display: flex; flex-wrap: wrap; gap: 18px; }
+    nav a { color: var(--muted); text-decoration: none; font-size: .94rem; }
+    nav a:hover { color: var(--accent); }
+    .hero { padding: 72px 0 48px; max-width: 850px; }
+    .eyebrow { color: var(--accent); font-size: .78rem; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; }
+    h1 { margin: 12px 0 18px; font-size: clamp(2.4rem, 6vw, 4.25rem); line-height: 1.08; letter-spacing: -2px; }
+    h2 { margin: 0 0 14px; font-size: clamp(1.55rem, 3.4vw, 2.1rem); line-height: 1.2; }
+    h3 { margin: 0 0 8px; font-size: 1.08rem; }
+    p { margin: 0 0 14px; }
+    .lead, .muted { color: var(--muted); }
+    .lead { max-width: 760px; font-size: 1.12rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+    .button { display: inline-block; padding: 11px 17px; border-radius: 11px; background: var(--accent); color: #07151a; font-weight: 800; text-decoration: none; }
+    .button.secondary { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    .button:hover { filter: brightness(1.06); }
+    main section { padding: 28px 0; }
+    .section-intro { max-width: 760px; color: var(--muted); margin-bottom: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .card { background: rgba(17,28,47,.88); border: 1px solid var(--border); border-radius: 18px; padding: 23px; }
+    .card p:last-child { margin-bottom: 0; }
+    .number { display: inline-grid; place-items: center; width: 34px; height: 34px; margin-bottom: 12px; border-radius: 10px; background: rgba(104,224,192,.13); color: var(--accent); font-weight: 850; }
+    .notice { border-left: 3px solid var(--accent); padding: 15px 18px; background: rgba(104,224,192,.07); border-radius: 0 12px 12px 0; color: var(--muted); }
+    .notice strong { color: var(--text); }
+    .warning { border-left-color: var(--warning); background: rgba(244,213,138,.07); }
+    .link-list { display: flex; flex-wrap: wrap; gap: 12px 22px; }
+    .link-list a { font-weight: 700; }
+    footer { margin-top: 45px; padding: 25px 0; border-top: 1px solid var(--border); color: var(--muted); font-size: .92rem; }
+    footer .container { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+    @media (max-width: 700px) {
+      .topbar { align-items: flex-start; flex-direction: column; justify-content: center; padding: 16px 0; }
+      nav { gap: 12px 16px; }
+      .hero { padding-top: 50px; }
+      .grid { grid-template-columns: 1fr; }
+      h1 { letter-spacing: -1px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container topbar">
+      <a class="brand" href="https://engsoft7.github.io/" aria-label="Engsoft7 — site principal">Engsoft<span>7</span></a>
+      <nav aria-label="Navegação da documentação">
+        <a href="#primeiros-passos">Primeiros passos</a>
+        <a href="#localizacao">Localização</a>
+        <a href="#problemas">Solução de problemas</a>
+        <a href="#privacidade">Privacidade</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" id="inicio">
+      <div class="eyebrow">Central de ajuda · Engsoft7</div>
+      <h1>GPS Marcador de Pontos</h1>
+      <p class="lead">Documentação e orientações para começar a usar o aplicativo, compreender o uso da localização GPS e resolver problemas comuns.</p>
+      <div class="actions">
+        <a class="button" href="https://play.google.com/store/apps/details?id=com.engsoft7.gpspontos&amp;hl=pt" target="_blank" rel="noopener noreferrer">Ver aplicativo na Google Play ↗</a>
+        <a class="button secondary" href="#primeiros-passos">Ler o guia</a>
+      </div>
+    </section>
+
+    <section id="sobre">
+      <div class="eyebrow">Sobre o aplicativo</div>
+      <h2>Marque pontos usando GPS</h2>
+      <p class="section-intro">O GPS Marcador de Pontos é um aplicativo para registrar e consultar pontos de interesse com apoio da localização do dispositivo. A disponibilidade e o nome de cada recurso podem variar conforme a versão instalada.</p>
+    </section>
+
+    <section id="primeiros-passos">
+      <div class="eyebrow">Comece aqui</div>
+      <h2>Primeiros passos</h2>
+      <p class="section-intro">Siga este roteiro para começar. Os nomes exatos dos comandos podem ser diferentes conforme a versão do aplicativo.</p>
+      <div class="grid">
+        <article class="card">
+          <div class="number">1</div>
+          <h3>Instale o aplicativo</h3>
+          <p class="muted">Acesse a página oficial na Google Play e instale o GPS Marcador de Pontos em um dispositivo Android compatível.</p>
+          <a href="https://play.google.com/store/apps/details?id=com.engsoft7.gpspontos&amp;hl=pt" target="_blank" rel="noopener noreferrer">Abrir Google Play ↗</a>
+        </article>
+        <article class="card">
+          <div class="number">2</div>
+          <h3>Ative a localização</h3>
+          <p class="muted">Ative o serviço de localização do Android. Quando o aplicativo solicitar permissão, leia a mensagem e autorize o acesso necessário para usar funções dependentes do GPS.</p>
+        </article>
+        <article class="card">
+          <div class="number">3</div>
+          <h3>Vá para o local desejado</h3>
+          <p class="muted">Para obter uma posição mais representativa, use o aplicativo no local que pretende registrar e aguarde o dispositivo atualizar a localização.</p>
+        </article>
+        <article class="card">
+          <div class="number">4</div>
+          <h3>Registre e consulte seus pontos</h3>
+          <p class="muted">Use as opções disponíveis na versão instalada para registrar um ponto e voltar a consultá-lo. Confira os dados apresentados antes de depender deles para navegação ou medições.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="localizacao">
+      <div class="eyebrow">GPS e permissões</div>
+      <h2>Como melhorar a localização</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Permissão de localização</h3>
+          <p class="muted">Se a localização não funcionar, abra as configurações do Android, encontre o GPS Marcador de Pontos e confira as permissões concedidas. Os caminhos dos menus mudam de acordo com a versão do Android e o fabricante.</p>
+        </article>
+        <article class="card">
+          <h3>Precisão do GPS</h3>
+          <p class="muted">Prédios, áreas internas, túneis, cobertura do céu e condições do dispositivo podem afetar a precisão. Quando possível, teste em uma área aberta e aguarde a posição estabilizar.</p>
+        </article>
+      </div>
+      <div class="notice" style="margin-top:16px">
+        <strong>Importante:</strong> a posição indicada pelo GPS pode conter erro. Não use as coordenadas como única referência em situações de risco, emergência ou atividades que exijam precisão profissional.
+      </div>
+    </section>
+
+    <section id="problemas">
+      <div class="eyebrow">Ajuda rápida</div>
+      <h2>Solução de problemas</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>A localização não aparece</h3>
+          <p class="muted">Verifique se a localização do Android está ativada, se a permissão do aplicativo foi concedida e se há uma visão razoável do céu. Em seguida, tente novamente.</p>
+        </article>
+        <article class="card">
+          <h3>A posição parece incorreta</h3>
+          <p class="muted">Aguarde a atualização do GPS, saia de áreas cobertas e compare a leitura em outro local. A precisão também depende do aparelho e das condições ambientais.</p>
+        </article>
+        <article class="card">
+          <h3>O aplicativo não responde corretamente</h3>
+          <p class="muted">Feche e abra o aplicativo novamente. Verifique se há uma atualização disponível na Google Play e se o Android possui espaço livre suficiente.</p>
+        </article>
+        <article class="card">
+          <h3>Precisa consultar informações da versão?</h3>
+          <p class="muted">Abra a página do aplicativo na Google Play para conferir as informações e atualizações publicadas pelo desenvolvedor.</p>
+          <a href="https://play.google.com/store/apps/details?id=com.engsoft7.gpspontos&amp;hl=pt" target="_blank" rel="noopener noreferrer">Página oficial do aplicativo ↗</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="privacidade">
+      <div class="eyebrow">Transparência</div>
+      <h2>Privacidade e informações legais</h2>
+      <p class="section-intro">Consulte a política de privacidade correspondente ao idioma desejado para entender as informações sobre dados e permissões do aplicativo.</p>
+      <div class="link-list">
+        <a href="https://engsoft7.github.io/GPS-marcador-de-pontos/privacidade.html">Política de privacidade — Português ↗</a>
+        <a href="https://engsoft7.github.io/GPS-marcador-de-pontos/privacy.html">Privacy Policy — English ↗</a>
+        <a href="https://engsoft7.github.io/app-ads.txt">app-ads.txt ↗</a>
+      </div>
+      <div class="notice warning" style="margin-top:18px">
+        <strong>Nota:</strong> este guia apresenta orientações gerais. A interface e os recursos podem mudar entre versões do aplicativo. Use a versão instalada como referência para os nomes dos menus e comandos.
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <span>© 2026 Engsoft7. Todos os direitos reservados.</span>
+      <a href="https://engsoft7.github.io/">Site da Engsoft7 ↗</a>
+    </div>
+  </footer>
+</body>
+</html>
