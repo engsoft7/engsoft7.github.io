@@ -1,10 +1,39 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#203d60"/>
-      <stop offset="1" stop-color="#0b1220"/>
+    <radialGradient id="bg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#141b29"/>
+      <stop offset="70%" stop-color="#080b12"/>
+      <stop offset="100%" stop-color="#03050a"/>
+    </radialGradient>
+    <radialGradient id="glowBlue" cx="35%" cy="52%" r="36%">
+      <stop offset="0%" stop-color="#2997ff" stop-opacity="0.62"/>
+      <stop offset="100%" stop-color="#2997ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowGreen" cx="68%" cy="50%" r="36%">
+      <stop offset="0%" stop-color="#30d158" stop-opacity="0.58"/>
+      <stop offset="100%" stop-color="#30d158" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="metal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="45%" stop-color="#d8dee8"/>
+      <stop offset="75%" stop-color="#a8b3c2"/>
+      <stop offset="100%" stop-color="#e5eaf0"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7c8798" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#2a3240" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#9aa5b6" stop-opacity="0.85"/>
     </linearGradient>
   </defs>
   <rect width="512" height="512" rx="112" fill="url(#bg)"/>
-  <path d="M140 120h232v68L256 392h-80l112-200H140z" fill="#73e2c5"/>
+  <rect width="512" height="512" rx="112" fill="url(#glowBlue)"/>
+  <rect width="512" height="512" rx="112" fill="url(#glowGreen)"/>
+  <circle cx="256" cy="256" r="224" fill="none" stroke="url(#ring)" stroke-width="10"/>
+  <!-- Bold forward-slanted geometric E7 monogram -->
+  <g fill="url(#metal)" stroke="#ffffff" stroke-opacity="0.35" stroke-width="3" stroke-linejoin="miter">
+    <!-- E -->
+    <polygon points="122,150 264,150 250,196 168,196 158,232 238,232 225,276 145,276 134,316 226,316 212,362 72,362"/>
+    <!-- 7 -->
+    <polygon points="282,150 436,150 422,196 318,362 256,362 362,196 268,196"/>
+  </g>
 </svg>
