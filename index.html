@@ -355,18 +355,11 @@
         </div>
         <div class="resource-grid" id="github-repos-grid">
           <article class="resource">
-            <span class="tag">Kotlin · Android</span>
-            <h3>calcdroid</h3>
-            <p>Calculadora simples para Android em Kotlin e Jetpack Compose (Material 3), publicada na Google Play.</p>
-            <div class="links">
-              <a class="text-link" href="https://github.com/engsoft7/calcdroid" target="_blank" rel="noopener noreferrer">Ver no GitHub ↗</a>
-            </div>
-          </article>
-          <article class="resource">
             <span class="tag">Mobile · Fitness</span>
             <h3>calistenia-pro</h3>
             <p>App de treino calistênico para treinar em casa, sem equipamentos nem academia.</p>
             <div class="links">
+              <a class="text-link" href="https://engsoft7.com.br/calistenia-pro/">Acessar ↗</a>
               <a class="text-link" href="https://github.com/engsoft7/calistenia-pro" target="_blank" rel="noopener noreferrer">Ver no GitHub ↗</a>
             </div>
           </article>
@@ -402,10 +395,19 @@
               <a class="text-link" href="https://github.com/engsoft7/calculadora-kde" target="_blank" rel="noopener noreferrer">Ver no GitHub ↗</a>
             </div>
           </article>
+          <article class="resource">
+            <span class="tag">Shell · Linux</span>
+            <h3>nbfc-predator-installer</h3>
+            <p>Configuração do NoteBook FanControl (NBFC) para o Acer Predator Helios 300 G3-572.</p>
+            <div class="links">
+              <a class="text-link" href="https://github.com/engsoft7/nbfc-predator-installer" target="_blank" rel="noopener noreferrer">Ver no GitHub ↗</a>
+            </div>
+          </article>
         </div>
-        <p class="section-copy" style="margin-top:16px">
-          <a class="text-link" href="https://github.com/engsoft7?tab=repositories" target="_blank" rel="noopener noreferrer">Explorar todos os repositórios no GitHub ↗</a>
-        </p>
+        <div class="links" style="margin-top:16px">
+          <button class="button secondary" id="github-repos-more" type="button" style="display:none">Ver mais projetos</button>
+          <a class="text-link" href="https://github.com/engsoft7?tab=repositories" target="_blank" rel="noopener noreferrer">Explorar todos no GitHub ↗</a>
+        </div>
       </div>
     </section>
 
@@ -499,33 +501,45 @@
     })();
     (() => {
       const grid = document.getElementById("github-repos-grid");
+      const moreBtn = document.getElementById("github-repos-more");
       if (!grid) return;
       const esc = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-      const skip = new Set(["engsoft7.github.io", "agrointeligencia", "pulsewatch"]);
+      const skip = new Set(["engsoft7.github.io", "agrointeligencia", "pulsewatch", "calcdroid"]);
+      const renderCard = (r) => {
+        const lang = r.language ? esc(r.language) : "Open Source";
+        const stars = r.stargazers_count > 0 ? ` · ★ ${r.stargazers_count}` : "";
+        const desc = esc(r.description || "Projeto público no GitHub da Engsoft7.");
+        const demo = r.homepage && /^https?:\/\//i.test(r.homepage)
+          ? `<a class="text-link" href="${esc(r.homepage)}" target="_blank" rel="noopener noreferrer">Acessar ↗</a>`
+          : "";
+        return `
+          <article class="resource">
+            <span class="tag">${lang}${stars}</span>
+            <h3>${esc(r.name)}</h3>
+            <p>${desc}</p>
+            <div class="links">
+              ${demo}
+              <a class="text-link" href="${esc(r.html_url)}" target="_blank" rel="noopener noreferrer">Ver no GitHub ↗</a>
+            </div>
+          </article>
+        `;
+      };
       fetch("https://api.github.com/users/engsoft7/repos?sort=updated&per_page=30")
         .then((r) => (r.ok ? r.json() : Promise.reject()))
         .then((repos) => {
           const items = repos.filter((r) => !r.fork && !r.archived && !skip.has(r.name.toLowerCase()));
           if (!items.length) return;
-          grid.innerHTML = items.map((r) => {
-            const lang = r.language ? esc(r.language) : "Open Source";
-            const stars = r.stargazers_count > 0 ? ` · ★ ${r.stargazers_count}` : "";
-            const desc = esc(r.description || "Projeto público no GitHub da Engsoft7.");
-            const demo = r.homepage && /^https?:\/\//i.test(r.homepage)
-              ? `<a class="text-link" href="${esc(r.homepage)}" target="_blank" rel="noopener noreferrer">Acessar ↗</a>`
-              : "";
-            return `
-              <article class="resource">
-                <span class="tag">${lang}${stars}</span>
-                <h3>${esc(r.name)}</h3>
-                <p>${desc}</p>
-                <div class="links">
-                  ${demo}
-                  <a class="text-link" href="${esc(r.html_url)}" target="_blank" rel="noopener noreferrer">Ver no GitHub ↗</a>
-                </div>
-              </article>
-            `;
-          }).join("");
+          let expanded = false;
+          const paint = () => {
+            const visible = expanded ? items : items.slice(0, 6);
+            grid.innerHTML = visible.map(renderCard).join("");
+            if (moreBtn && items.length > 6) {
+              moreBtn.style.display = "inline-flex";
+              moreBtn.textContent = expanded ? "Mostrar menos" : `Ver mais (${items.length - 6})`;
+            }
+          };
+          if (moreBtn) moreBtn.addEventListener("click", () => { expanded = !expanded; paint(); });
+          paint();
         })
         .catch(() => {});
     })();
