@@ -1,0 +1,240 @@
+/* Engsoft7 — Apple-inspired Unified Subpage Theme */
+
+:root {
+  color-scheme: dark;
+  --bg: #000000;
+  --surface: #161617;
+  --surface-soft: #1d1d1f;
+  --nav-bg: rgba(22, 22, 23, 0.82);
+  --text: #f5f5f7;
+  --muted: #86868b;
+  --accent: #2997ff;
+  --btn-bg: #0071e3;
+  --btn-hover: #0077ed;
+  --border: rgba(255, 255, 255, 0.1);
+  --border-hover: rgba(255, 255, 255, 0.22);
+  --warning: #ffd60a;
+  --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+body[data-theme="light"] {
+  color-scheme: light;
+  --bg: #ffffff;
+  --surface: #f5f5f7;
+  --surface-soft: #ebebef;
+  --nav-bg: rgba(255, 255, 255, 0.82);
+  --text: #1d1d1f;
+  --muted: #6e6e73;
+  --accent: #0066cc;
+  --btn-bg: #0071e3;
+  --btn-hover: #0077ed;
+  --border: rgba(0, 0, 0, 0.08);
+  --border-hover: rgba(0, 0, 0, 0.18);
+  --warning: #b25000;
+}
+
+* { box-sizing: border-box; }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 68px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0 !important;
+  background: var(--bg) !important;
+  color: var(--text) !important;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif !important;
+  font-size: 16px;
+  line-height: 1.6 !important;
+  letter-spacing: -0.012em;
+  transition: background-color 0.28s var(--ease), color 0.28s var(--ease);
+}
+
+a {
+  color: var(--accent) !important;
+  text-decoration: none;
+  transition: opacity 0.2s var(--ease);
+}
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+.container { width: min(980px, calc(100% - 40px)) !important; margin-inline: auto; }
+
+/* Frosted 48px Apple Header */
+header {
+  position: sticky !important;
+  top: 0;
+  z-index: 40;
+  background: var(--nav-bg) !important;
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid var(--border) !important;
+}
+
+.topbar {
+  min-height: 52px !important;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 6px 0 !important;
+}
+
+.brand {
+  color: var(--text) !important;
+  font-size: 1.02rem !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.025em !important;
+  text-decoration: none !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.brand span { color: var(--accent) !important; }
+
+header nav { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; }
+header nav a {
+  color: var(--muted) !important;
+  font-size: 0.8rem !important;
+  text-decoration: none !important;
+  transition: color 0.2s var(--ease);
+}
+header nav a:hover { color: var(--text) !important; }
+
+.language-switch,
+.apple-theme-btn {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px !important;
+  border-radius: 999px !important;
+  border: 1px solid var(--border) !important;
+  background: transparent !important;
+  color: var(--muted) !important;
+  font: 500 0.76rem inherit !important;
+  text-decoration: none !important;
+  cursor: pointer;
+  transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+.language-switch:hover,
+.apple-theme-btn:hover {
+  color: var(--text) !important;
+  border-color: var(--border-hover) !important;
+}
+
+/* Main Typography */
+main { padding: 56px 0 72px !important; }
+.hero { padding: 48px 0 36px !important; max-width: 780px; }
+
+.eyebrow {
+  color: var(--accent) !important;
+  font-size: 0.8rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.01em !important;
+  text-transform: none !important;
+}
+
+h1 {
+  color: var(--text) !important;
+  font-size: clamp(2.1rem, 5vw, 3.4rem) !important;
+  font-weight: 700 !important;
+  line-height: 1.08 !important;
+  letter-spacing: -0.035em !important;
+  margin: 10px 0 14px !important;
+}
+
+h2 {
+  color: var(--text) !important;
+  font-size: clamp(1.35rem, 3vw, 1.8rem) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.025em !important;
+  margin: 36px 0 12px !important;
+}
+
+h3 {
+  color: var(--text) !important;
+  font-size: 1.12rem !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.015em !important;
+}
+
+p, li { color: var(--muted); }
+strong, b { color: var(--text); font-weight: 600; }
+.subtitle, .updated, .lead, .muted, .section-intro { color: var(--muted) !important; }
+
+/* Apple Pill Buttons */
+.button, a.button {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 20px !important;
+  border-radius: 999px !important;
+  background: var(--btn-bg) !important;
+  color: #ffffff !important;
+  font-weight: 500 !important;
+  font-size: 0.92rem !important;
+  border: 1px solid transparent !important;
+  text-decoration: none !important;
+  transition: background-color 0.2s var(--ease), transform 0.18s var(--ease);
+}
+.button:hover, a.button:hover {
+  background: var(--btn-hover) !important;
+  transform: translateY(-1px);
+  filter: none !important;
+}
+.button.secondary, a.button.secondary {
+  background: transparent !important;
+  color: var(--accent) !important;
+  border-color: var(--accent) !important;
+}
+.button.secondary:hover, a.button.secondary:hover {
+  background: var(--btn-bg) !important;
+  color: #ffffff !important;
+  border-color: var(--btn-bg) !important;
+}
+
+/* Bento Cards, Summary, TOC, Notices */
+.card, .summary, .toc, .box, article.card {
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 22px !important;
+  padding: 24px 26px !important;
+  transition: transform 0.3s var(--ease), border-color 0.2s var(--ease);
+}
+.card:hover { transform: translateY(-3px); border-color: var(--border-hover) !important; }
+
+.number {
+  background: rgba(41, 151, 255, 0.14) !important;
+  color: var(--accent) !important;
+  border-radius: 999px !important;
+}
+
+.notice {
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  border-left: 3px solid var(--accent) !important;
+  border-radius: 16px !important;
+  padding: 18px 20px !important;
+  color: var(--muted) !important;
+}
+.warning { border-left-color: var(--warning) !important; }
+
+/* Apple Footer */
+footer {
+  background: var(--surface) !important;
+  border-top: 1px solid var(--border) !important;
+  color: var(--muted) !important;
+  font-size: 0.82rem !important;
+  padding: 26px 0 !important;
+  margin-top: 48px !important;
+}
+footer a { color: var(--muted) !important; }
+footer a:hover { color: var(--text) !important; }
+
+@media (max-width: 680px) {
+  .container { width: calc(100% - 28px) !important; }
+  .topbar { flex-wrap: wrap; padding: 10px 0 !important; }
+  main { padding: 36px 0 56px !important; }
+}
