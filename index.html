@@ -3,15 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b1220" id="theme-color-meta">
-  <meta name="description" content="Engsoft7 desenvolve aplicativos Android e soluções digitais independentes. Conheça GPS Marcador de Pontos, CalcDroid e AgroInteligência.">
+  <meta name="theme-color" content="#000000" id="theme-color-meta">
+  <meta name="description" content="Engsoft7 desenvolve aplicativos Android e soluções digitais independentes. Conheça GPS Marcador de Pontos, CalcDroid, AgroInteligência e PulseWatch.">
   <meta name="author" content="Engsoft7">
   <meta name="color-scheme" content="dark light">
   <meta name="robots" content="index,follow,max-image-preview:large">
-  <title>Engsoft7 — Aplicativos Android e tecnologia útil</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>Engsoft7 — Aplicativos e Tecnologia</title>
   <link rel="canonical" href="https://engsoft7.com.br/">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -83,161 +80,454 @@
   <style>
     :root {
       color-scheme: dark;
-      --bg: #0b1220;
-      --surface: #121d30;
-      --surface2: #17243a;
-      --text: #f4f7fb;
-      --muted: #a7b4c8;
-      --accent: #73e2c5;
-      --border: rgba(255,255,255,.12);
-      --radius: 20px;
-      --glow: rgba(115,226,197,.13);
-      --shadow: 0 18px 55px rgba(0,0,0,.18);
-      --max: 1120px;
+      --bg: #000000;
+      --surface: #161617;
+      --surface-alt: #1d1d1f;
+      --nav-bg: rgba(22, 22, 23, 0.8);
+      --text: #f5f5f7;
+      --muted: #86868b;
+      --blue: #2997ff;
+      --btn-bg: #0071e3;
+      --btn-hover: #0077ed;
+      --border: rgba(255, 255, 255, 0.1);
+      --border-hover: rgba(255, 255, 255, 0.22);
+      --pill-bg: rgba(255, 255, 255, 0.08);
+      --grad-text: linear-gradient(180deg, #ffffff 0%, #a1a1a6 100%);
+      --glow-1: radial-gradient(60% 55% at 50% 0%, rgba(41, 151, 255, 0.18), transparent 72%);
+      --glow-agro: radial-gradient(80% 70% at 85% 15%, rgba(48, 209, 88, 0.16), transparent 68%);
+      --glow-pulse: radial-gradient(80% 70% at 85% 15%, rgba(94, 92, 230, 0.22), transparent 68%);
+      --radius: 28px;
+      --max: 1080px;
+      --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
     }
-    * { box-sizing: border-box; }
-    h1,h2,h3,.brand { font-family: "Manrope", "DM Sans", sans-serif; }
-    .container { width: min(var(--max), calc(100% - 44px)); margin-inline: auto; }
-    .hero { position: relative; isolation: isolate; max-width: 900px; padding: 96px 0 64px; }
-    .hero::after { content: ""; position: absolute; z-index: -1; width: min(48vw,520px); aspect-ratio: 1; right: -7%; top: 6%; border-radius: 50%; background: radial-gradient(circle, var(--glow), transparent 68%); filter: blur(10px); pointer-events: none; }
-    .eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 11px; color: var(--accent); font-size: .75rem; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; }
-    .eyebrow::before { content: ""; display: inline-block; width: 24px; height: 2px; border-radius: 2px; background: var(--accent); }
-    .brand { display: inline-flex; align-items: center; gap: 2px; font-size: 1.45rem; font-weight: 850; letter-spacing: -.6px; text-decoration: none; white-space: nowrap; }
-    .brand::before { content: "E"; display: grid; place-items: center; width: 34px; height: 34px; margin-right: 8px; border-radius: 10px; background: linear-gradient(145deg,var(--accent),#b0f3df); color: #07151a; font-size: 18px; font-weight: 900; }
-    .filter-pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 18px; }
-    .filter-pill { padding: 6px 14px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--muted); font: 600 .84rem "DM Sans", sans-serif; cursor: pointer; transition: background .2s ease, color .2s ease, border-color .2s ease, transform .15s ease; }
-    .filter-pill:hover { border-color: rgba(115,226,197,.45); color: var(--text); }
-    .filter-pill.active { background: var(--accent); border-color: var(--accent); color: #07151a; }
-    body[data-theme="light"] .filter-pill.active { color: #fff; }
-    .filter-pill:active { transform: scale(.97); }
-    .nav-links a { position: relative; padding: 7px 0; transition: color .2s ease; }
-    .nav-links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .24s cubic-bezier(.22,1,.36,1); }
-    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
-    .nav-links a.active::after { transform: scaleX(1); }
-    .button { box-shadow: 0 8px 24px rgba(115,226,197,.12); transition: transform .2s cubic-bezier(.22,1,.36,1), filter .2s ease, box-shadow .2s ease; }
-    .button:active, .theme-toggle:active { transform: translateY(0) scale(.98); }
-    .button.secondary { box-shadow: none; }
-    .card,.resource { box-shadow: var(--shadow); transition: transform .28s cubic-bezier(.22,1,.36,1), border-color .24s ease, background .24s ease, box-shadow .28s ease; }
-    .product-card:hover,.resource:hover,.project-card:hover { transform: translateY(-4px); border-color: rgba(115,226,197,.4); }
-    body { transition: background-color .25s ease, color .25s ease; }
-    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .55s cubic-bezier(.22,1,.36,1), transform .55s cubic-bezier(.22,1,.36,1); }
-    .reveal.in { opacity: 1; transform: none; }
-    @keyframes cardIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-    #github-repos-grid .resource { animation: cardIn .35s cubic-bezier(.22,1,.36,1) both; }
-    .docs-bar { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; padding: 18px 22px; border: 1px solid var(--border); border-radius: 16px; background: rgba(18,29,48,.72); }
-    body[data-theme="light"] .docs-bar { background: rgba(255,255,255,.86); }
-    .docs-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: .92rem; }
-    .docs-label { color: var(--muted); font-weight: 700; font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; }
-    .product-icon { box-shadow: 0 8px 24px rgba(0,0,0,.2); }
-    .project-card { overflow: hidden; position: relative; }
-    .project-card::after { content: ""; position: absolute; width: 250px; height: 250px; right: -100px; bottom: -130px; border: 1px solid rgba(115,226,197,.14); border-radius: 50%; box-shadow: 0 0 0 28px rgba(115,226,197,.035),0 0 0 58px rgba(115,226,197,.025); pointer-events: none; }
-    .section-heading { position: relative; }
-    .section-heading h2 { font-size: clamp(1.9rem,4vw,2.5rem); }
-    .theme-toggle { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:38px; padding:7px 12px; border:1px solid var(--border); border-radius:11px; background:var(--surface); color:var(--text); font:600 .86rem "DM Sans",sans-serif; cursor:pointer; }
-    .theme-toggle:hover { border-color:var(--accent); }
-    body[data-theme="light"] { color-scheme:light; --bg:#f4f7f5; --surface:#fff; --surface2:#eaf2ee; --text:#14251e; --muted:#52665c; --accent:#087f62; --border:rgba(20,50,38,.14); --glow:rgba(8,127,98,.10); --shadow:0 16px 45px rgba(21,54,40,.08); background:radial-gradient(ellipse at 50% -15%,#d6eee4 0,transparent 48%),var(--bg); }
-    body[data-theme="light"] header { background:rgba(244,247,245,.92); }
-    body[data-theme="light"] .card { background:linear-gradient(155deg,#fff,#f6faf7); }
-    body[data-theme="light"] .project-card { background:linear-gradient(135deg,#e2f3eb,#fff 75%); }
-    body[data-theme="light"] .resource { background:rgba(255,255,255,.86); }
-    body[data-theme="light"] .button { color:#fff; background:#087f62; }
-    body[data-theme="light"] .button.secondary { color:var(--text); background:var(--surface2); }
-    body[data-theme="light"] .brand::before { color:#fff; background:linear-gradient(145deg,#087f62,#39b58e); }
-    @media (max-width:760px) {
-      .container { width:min(100% - 30px,560px); }
-      .hero { padding-top:64px; }
-      .hero::after { width:85vw; right:-28%; top:0; }
-      .nav-links { align-items:center; }
-      .theme-toggle { margin-top:2px; }
-    }
-    @media (prefers-reduced-motion:reduce) { .card,.resource,.nav-links a { transition:none!important; } .product-card:hover,.resource:hover { transform:none; } }
 
-    html { scroll-behavior: smooth; scroll-padding-top: 105px; }
+    body[data-theme="light"] {
+      color-scheme: light;
+      --bg: #ffffff;
+      --surface: #f5f5f7;
+      --surface-alt: #ebebef;
+      --nav-bg: rgba(255, 255, 255, 0.8);
+      --text: #1d1d1f;
+      --muted: #6e6e73;
+      --blue: #0066cc;
+      --btn-bg: #0071e3;
+      --btn-hover: #0077ed;
+      --border: rgba(0, 0, 0, 0.08);
+      --border-hover: rgba(0, 0, 0, 0.18);
+      --pill-bg: rgba(0, 0, 0, 0.05);
+      --grad-text: linear-gradient(180deg, #1d1d1f 0%, #515154 100%);
+      --glow-1: radial-gradient(60% 55% at 50% 0%, rgba(0, 113, 227, 0.08), transparent 72%);
+      --glow-agro: radial-gradient(80% 70% at 85% 15%, rgba(40, 180, 99, 0.1), transparent 68%);
+      --glow-pulse: radial-gradient(80% 70% at 85% 15%, rgba(88, 86, 214, 0.1), transparent 68%);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 64px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
     body {
-      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
       color: var(--text);
-      background: radial-gradient(ellipse at 50% -15%, #203d60 0, transparent 47%), var(--bg);
-      font: 16px/1.65 "DM Sans", Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      line-height: 1.47;
+      letter-spacing: -0.015em;
+      transition: background-color 0.3s var(--ease), color 0.3s var(--ease);
     }
-    a { color: inherit; }
-    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
-    .skip-link { position: absolute; top: -60px; left: 12px; z-index: 30; padding: 10px 14px; border-radius: 8px; background: var(--accent); color: #07151a; font-weight: 800; }
+
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
+    .skip-link { position: absolute; top: -60px; left: 16px; z-index: 60; padding: 10px 16px; border-radius: 999px; background: var(--btn-bg); color: #fff; font-size: 0.85rem; font-weight: 600; }
     .skip-link:focus { top: 12px; }
-    header { position: sticky; top: 0; z-index: 10; background: rgba(11,18,32,.94); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); }
-    nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-    .brand span, h1 span { color: var(--accent); }
-    .nav-links { display: flex; flex-wrap: wrap; gap: 10px 21px; }
-    .nav-links a { color: var(--muted); font-size: .94rem; text-decoration: none; }
-    .text-link:hover { color: var(--accent); }
-    h1 { margin: 0; font-size: clamp(2.7rem, 7vw, 4.8rem); line-height: 1.04; letter-spacing: -2.5px; }
-    h2 { margin: 0; font-size: clamp(1.7rem, 4vw, 2.25rem); line-height: 1.2; letter-spacing: -.7px; }
-    h3 { margin: 0; font-size: 1.15rem; line-height: 1.3; }
-    .lead { max-width: 720px; margin: 22px 0 26px; color: var(--muted); font-size: 1.12rem; }
-    .actions, .links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
-    .button { min-height: 45px; display: inline-flex; align-items: center; justify-content: center; padding: 11px 17px; border: 1px solid transparent; border-radius: 11px; background: var(--accent); color: #07151a; font-weight: 800; text-align: center; text-decoration: none; transition: transform .18s ease, filter .18s ease; }
-    .button.secondary { border-color: var(--border); background: var(--surface2); color: var(--text); }
-    .button:hover { filter: brightness(1.07); transform: translateY(-1px); }
-    section { padding: 38px 0; }
-    .section-heading { margin-bottom: 22px; }
-    .section-heading .eyebrow { margin-bottom: 8px; }
-    .section-copy { max-width: 760px; margin: 10px 0 22px; color: var(--muted); }
-    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: stretch; }
-    .card { min-width: 0; padding: 24px; border: 1px solid var(--border); border-radius: var(--radius); background: linear-gradient(155deg, rgba(23,36,58,.98), rgba(18,29,48,.98)); }
-    .product-card { display: flex; flex-direction: column; min-height: 100%; }
-    .product-card > p { flex: 1; }
-    .product-card .links { margin-top: auto; }
-    .product-head { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
-    .product-icon { width: 76px; height: 76px; flex: 0 0 76px; border-radius: 18px; object-fit: cover; background: #fff; }
-    .category { margin-top: 5px; color: var(--muted); font-size: .88rem; }
-    .card p { margin: 0 0 19px; color: var(--muted); }
-    .card .links { gap: 10px 18px; }
-    .text-link { color: var(--accent); font-weight: 750; text-decoration: none; }
-    .project-card { border-color: rgba(115,226,197,.32); background: linear-gradient(135deg, rgba(24,55,66,.92), rgba(18,29,48,.98) 65%); }
-    .project-layout { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(230px, .8fr); gap: 28px; align-items: center; }
-    .project-points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 18px 0 22px; }
-    .project-point { padding: 11px 13px; border: 1px solid var(--border); border-radius: 12px; color: var(--muted); font-size: .9rem; }
-    .project-point strong { display: block; color: var(--text); font-size: 1rem; }
-    .resource { display: flex; flex-direction: column; align-items: flex-start; }
-    .resource .links { margin-top: auto; }
-    .tag { display: inline-block; margin: 0 0 12px; padding: 3px 10px; border: 1px solid rgba(115,226,197,.35); border-radius: 99px; color: var(--accent); font-size: .76rem; font-weight: 750; }
-    .resource-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
-    .resource { min-width: 0; padding: 21px; border: 1px solid var(--border); border-radius: 16px; background: rgba(18,29,48,.72); }
-    .resource p { margin: 8px 0 14px; color: var(--muted); font-size: .94rem; }
-    .contact { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 25px; }
-    .contact p { margin: 7px 0 0; color: var(--muted); }
-    .email { overflow-wrap: anywhere; }
-    footer { margin-top: 38px; padding: 25px 0; border-top: 1px solid var(--border); color: var(--muted); font-size: .88rem; }
-    footer .container { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 20px; }
-    @media (max-width: 900px) {
-      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .project-layout { grid-template-columns: 1fr; }
+
+    .container { width: min(var(--max), calc(100% - 40px)); margin-inline: auto; }
+
+    /* Apple 48px Frosted Glass Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--nav-bg);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--border);
     }
-    @media (max-width: 760px) {
-      .container { width: min(100% - 30px, 560px); }
-      nav { align-items: flex-start; flex-direction: column; justify-content: center; gap: 10px; padding: 14px 0; }
-      .nav-links { gap: 9px 17px; }
-      .hero { padding: 58px 0 38px; }
-      h1 { letter-spacing: -1.5px; }
-      .grid, .resource-grid { grid-template-columns: 1fr; }
-      .project-points { grid-template-columns: 1fr 1fr; }
-      .card { padding: 21px; }
-      .product-icon { width: 68px; height: 68px; flex-basis: 68px; border-radius: 16px; }
+    nav {
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand {
+      font-size: 1.02rem;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--text);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      font-size: 0.78rem;
+      color: var(--muted);
+      transition: color 0.2s var(--ease);
+      padding: 6px 0;
+      position: relative;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); }
+    .nav-links a.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1.5px;
+      background: var(--text);
+      border-radius: 2px;
+    }
+    .theme-toggle {
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font: 500 0.75rem inherit;
+      cursor: pointer;
+      transition: color 0.2s var(--ease), border-color 0.2s var(--ease), transform 0.15s var(--ease);
+    }
+    .theme-toggle:hover { color: var(--text); border-color: var(--border-hover); }
+    .theme-toggle:active { transform: scale(0.96); }
+
+    /* Monumental Centered Hero */
+    .hero-wrap { background: var(--glow-1); border-bottom: 1px solid var(--border); }
+    .hero {
+      text-align: center;
+      max-width: 780px;
+      margin-inline: auto;
+      padding: 112px 0 92px;
+    }
+    .eyebrow {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--blue);
+      letter-spacing: 0.01em;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: clamp(2.85rem, 6.8vw, 5.1rem);
+      font-weight: 700;
+      line-height: 1.04;
+      letter-spacing: -0.04em;
+      background: var(--grad-text);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .lead {
+      max-width: 600px;
+      margin: 22px auto 34px;
+      font-size: clamp(1.08rem, 2.2vw, 1.32rem);
+      line-height: 1.45;
+      color: var(--muted);
+      font-weight: 400;
+    }
+    .actions, .links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px 20px;
+    }
+    .hero .actions { justify-content: center; }
+
+    /* Apple Pill Buttons & Chevron Links */
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 22px;
+      border-radius: 999px;
+      background: var(--btn-bg);
+      color: #ffffff;
+      font-size: 0.94rem;
+      font-weight: 500;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.2s var(--ease), transform 0.18s var(--ease), border-color 0.2s var(--ease);
+    }
+    .button:hover { background: var(--btn-hover); transform: translateY(-1px); }
+    .button:active { transform: scale(0.98); }
+    .button.secondary {
+      background: transparent;
+      color: var(--blue);
+      border-color: var(--blue);
+    }
+    .button.secondary:hover {
+      background: var(--btn-bg);
+      color: #ffffff;
+      border-color: var(--btn-bg);
+    }
+    .text-link {
+      color: var(--blue);
+      font-size: 0.94rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: opacity 0.2s var(--ease);
+    }
+    .text-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+    /* Sections */
+    section { padding: 84px 0; }
+    .section-head {
+      text-align: center;
+      max-width: 660px;
+      margin: 0 auto 48px;
+    }
+    h2 {
+      font-size: clamp(2rem, 4.4vw, 3.1rem);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+    }
+    .section-copy {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 1.06rem;
+    }
+
+    /* Bento Grid — Aplicativos */
+    .bento-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 34px 28px;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.35s var(--ease), border-color 0.25s var(--ease), background-color 0.25s var(--ease);
+    }
+    .tile:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-hover);
+    }
+    .app-icon {
+      width: 68px;
+      height: 68px;
+      border-radius: 17px;
+      object-fit: cover;
+      background: #fff;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+      margin-bottom: 22px;
+    }
+    .tile-kicker {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+    .tile h3 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin-bottom: 10px;
+    }
+    .tile p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.5;
+      margin-bottom: 24px;
+      flex: 1;
+    }
+    .tile .links { margin-top: auto; gap: 12px 16px; }
+
+    /* Showcase Pro Tiles (AgroInteligência & PulseWatch) */
+    .showcase-stack { display: flex; flex-direction: column; gap: 20px; }
+    .showcase {
+      position: relative;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 32px;
+      padding: 48px 44px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.95fr);
+      gap: 40px;
+      align-items: center;
+      transition: transform 0.35s var(--ease), border-color 0.25s var(--ease);
+    }
+    .showcase:hover { transform: translateY(-3px); border-color: var(--border-hover); }
+    .showcase.agro { background-image: var(--glow-agro); }
+    .showcase.pulse { background-image: var(--glow-pulse); }
+    .showcase h3 {
+      font-size: clamp(1.85rem, 3.6vw, 2.55rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin: 6px 0 14px;
+    }
+    .showcase p { color: var(--muted); font-size: 1.02rem; max-width: 520px; margin-bottom: 26px; }
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .spec {
+      background: var(--pill-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px 16px;
+    }
+    .spec strong { display: block; font-size: 0.95rem; font-weight: 600; color: var(--text); }
+    .spec span { font-size: 0.82rem; color: var(--muted); }
+
+    /* Segmented Filter Pills (Apple Style) */
+    .oss-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 64px 0 24px;
+    }
+    .oss-head h3 { font-size: 1.65rem; font-weight: 700; letter-spacing: -0.03em; }
+    .segmented {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .filter-pill {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 7px 15px;
+      border-radius: 999px;
+      font: 500 0.82rem inherit;
+      cursor: pointer;
+      transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+    }
+    .filter-pill:hover { color: var(--text); }
+    .filter-pill.active { background: var(--text); color: var(--bg); }
+
+    .oss-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .oss-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.28s var(--ease), border-color 0.2s var(--ease);
+      animation: fadeUp 0.35s var(--ease) both;
+    }
+    .oss-card:hover { transform: translateY(-3px); border-color: var(--border-hover); }
+    .oss-tag {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .oss-card h4 { font-size: 1.12rem; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 8px; }
+    .oss-card p { font-size: 0.88rem; color: var(--muted); line-height: 1.5; margin-bottom: 18px; flex: 1; }
+    .oss-footer { display: flex; align-items: center; justify-content: center; gap: 20px; margin-top: 28px; flex-wrap: wrap; }
+
+    /* Compact Apple Directory Bar (Docs + About + Contact) */
+    .strip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px 28px;
+    }
+    .docs-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; font-size: 0.88rem; }
+    .docs-label { color: var(--muted); font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      margin-top: 40px;
+      padding: 28px 0;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+    footer .container {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+    }
+    footer a { color: var(--muted); transition: color 0.2s var(--ease); }
+    footer a:hover { color: var(--text); text-decoration: underline; }
+
+    /* Fluid Scroll Reveal */
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.65s var(--ease), transform 0.65s var(--ease); }
+    .reveal.in { opacity: 1; transform: none; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+    @media (max-width: 920px) {
+      .bento-3, .oss-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .showcase, .about-grid { grid-template-columns: 1fr; padding: 34px 26px; }
+    }
+    @media (max-width: 680px) {
+      .container { width: calc(100% - 28px); }
+      nav { padding: 10px 0; flex-wrap: wrap; }
+      .nav-links { gap: 14px; order: 3; width: 100%; justify-content: space-between; }
+      .hero { padding: 74px 0 60px; }
+      section { padding: 56px 0; }
+      .bento-3, .oss-grid { grid-template-columns: 1fr; }
+      .spec-grid { grid-template-columns: 1fr 1fr; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition: none !important; animation: none !important; }
       .reveal { opacity: 1 !important; transform: none !important; }
-      .button:hover, .product-card:hover, .resource:hover, .project-card:hover { transform: none; }
     }
   </style>
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
   <header>
     <div class="container">
       <nav aria-label="Navegação principal">
-        <a class="brand" href="#inicio" aria-label="Engsoft7 — início">Engsoft<span>7</span></a>
-        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Alternar tema" aria-pressed="false">☀️ Tema claro</button>
+        <a class="brand" href="#inicio"><span class="brand-dot" aria-hidden="true"></span>Engsoft7</a>
         <div class="nav-links">
           <a href="#produtos">Aplicativos</a>
           <a href="#projetos">Projetos</a>
@@ -246,244 +536,240 @@
           <a href="#sobre">Sobre</a>
           <a href="#contato">Contato</a>
         </div>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Alternar tema" aria-pressed="false">Tema claro</button>
       </nav>
     </div>
   </header>
 
-  <main class="container" id="conteudo">
-    <section class="hero" id="inicio" aria-labelledby="titulo-principal">
-      <p class="eyebrow">Tecnologia · Aplicativos · Soluções digitais</p>
-      <h1 id="titulo-principal">Tecnologia útil.<br><span>Soluções que aproximam.</span></h1>
-      <p class="lead">A Engsoft7 cria aplicativos Android e plataformas digitais para transformar necessidades reais em ferramentas simples, acessíveis e úteis. Conheça nossos produtos, projetos, documentação e canais oficiais.</p>
-      <div class="actions">
-        <a class="button" href="#produtos">Conhecer aplicativos</a>
-        <a class="button secondary" href="https://agro.engsoft7.com.br">Acessar AgroInteligência</a>
-        <a class="button secondary" href="https://play.google.com/store/apps/developer?id=Engsoft7&amp;hl=pt" target="_blank" rel="noopener noreferrer">Engsoft7 na Google Play ↗</a>
-      </div>
-    </section>
+  <div class="hero-wrap">
+    <div class="container">
+      <section class="hero" id="inicio" aria-labelledby="titulo-principal">
+        <p class="eyebrow">Engsoft7 · Software Independente</p>
+        <h1 id="titulo-principal">Tecnologia útil.<br>Design essencial.</h1>
+        <p class="lead">Aplicativos Android, plataformas web e ferramentas abertas feitas para transformar necessidades reais em experiências simples e confiáveis.</p>
+        <div class="actions">
+          <a class="button" href="#produtos">Explorar aplicativos</a>
+          <a class="text-link" href="https://agro.engsoft7.com.br">Acessar AgroInteligência ›</a>
+          <a class="text-link" href="https://engsoft7.com.br/pulsewatch/">Ver PulseWatch ›</a>
+        </div>
+      </section>
+    </div>
+  </div>
 
+  <main class="container" id="conteudo">
     <section id="produtos" aria-labelledby="titulo-produtos">
-      <div class="section-heading">
-        <p class="eyebrow">Aplicativos Android</p>
-        <h2 id="titulo-produtos">Aplicativos</h2>
-        <p class="section-copy">Ferramentas desenvolvidas para facilitar tarefas, apoiar atividades e levar recursos úteis ao seu dispositivo.</p>
+      <div class="section-head">
+        <p class="eyebrow">Google Play</p>
+        <h2 id="titulo-produtos">Aplicativos Android.</h2>
+        <p class="section-copy">Ferramentas diretas ao ponto, feitas para o dia a dia e para o trabalho em campo.</p>
       </div>
-      <div class="grid">
-        <article class="card product-card">
-          <div class="product-head">
-            <img class="product-icon" src="/apps/gps-marcador-de-pontos.png" alt="Ícone do GPS Marcador de Pontos" width="76" height="76">
-            <div><h3>GPS Marcador de Pontos</h3><div class="category">Mapas e navegação</div></div>
-          </div>
-          <p>Registre, organize e consulte pontos de interesse usando a localização GPS do dispositivo.</p>
+
+      <div class="bento-3">
+        <article class="tile">
+          <img class="app-icon" src="/apps/gps-marcador-de-pontos.png" alt="Ícone do GPS Marcador de Pontos" width="68" height="68">
+          <span class="tile-kicker">Mapas e navegação</span>
+          <h3>GPS Marcador de Pontos</h3>
+          <p>Registre, organize e reencontre coordenadas pelo GPS em campo, mesmo sem internet.</p>
           <div class="links">
-            <a class="button" href="https://play.google.com/store/apps/details?id=com.engsoft7.gpspontos&amp;hl=pt" target="_blank" rel="noopener noreferrer">Baixar na Google Play ↗</a>
-            <a class="text-link" href="https://engsoft7.github.io/GPS-marcador-de-pontos/">Manual e suporte</a>
+            <a class="button" href="https://play.google.com/store/apps/details?id=com.engsoft7.gpspontos&amp;hl=pt" target="_blank" rel="noopener noreferrer">Baixar</a>
+            <a class="text-link" href="https://engsoft7.github.io/GPS-marcador-de-pontos/">Manual ›</a>
           </div>
         </article>
-        <article class="card product-card">
-          <div class="product-head">
-            <img class="product-icon" src="/apps/calcdroid.png" alt="Ícone do CalcDroid" width="76" height="76" loading="lazy">
-            <div><h3>CalcDroid</h3><div class="category">Ferramentas e cálculos</div></div>
-          </div>
-          <p>Calculadora Android para operações e cálculos do cotidiano, com página própria de informações e privacidade.</p>
+
+        <article class="tile">
+          <img class="app-icon" src="/apps/calcdroid.png" alt="Ícone do CalcDroid" width="68" height="68" loading="lazy">
+          <span class="tile-kicker">Utilitários</span>
+          <h3>CalcDroid</h3>
+          <p>Calculadora Android em Kotlin e Material 3 focada em velocidade, clareza e simplicidade.</p>
           <div class="links">
-            <a class="button" href="https://play.google.com/store/apps/details?id=io.github.engsoft7.calcdroid" target="_blank" rel="noopener noreferrer">Baixar na Google Play ↗</a>
-            <a class="text-link" href="https://engsoft7.github.io/CalcDroid/privacy-policy.html">Privacidade</a>
+            <a class="button" href="https://play.google.com/store/apps/details?id=io.github.engsoft7.calcdroid" target="_blank" rel="noopener noreferrer">Baixar</a>
+            <a class="text-link" href="https://engsoft7.github.io/CalcDroid/privacy-policy.html">Privacidade ›</a>
           </div>
         </article>
-        <article class="card product-card">
-          <div class="product-head">
-            <img class="product-icon" src="https://raw.githubusercontent.com/engsoft7/agrointeligencia/main/software/aplicativo_mobile/loja/icone_512.png" alt="Ícone do AgroInteligência" width="76" height="76" loading="lazy">
-            <div><h3>AgroInteligência</h3><div class="category">Agricultura e inteligência de dados</div></div>
-          </div>
-          <p>Aplicativo móvel do projeto AgroInteligência, conectado à plataforma de análise e apoio à gestão agrícola.</p>
+
+        <article class="tile">
+          <img class="app-icon" src="https://raw.githubusercontent.com/engsoft7/agrointeligencia/main/software/aplicativo_mobile/loja/icone_512.png" alt="Ícone do AgroInteligência" width="68" height="68" loading="lazy">
+          <span class="tile-kicker">Dados agrícolas</span>
+          <h3>AgroInteligência</h3>
+          <p>Aplicativo móvel conectado à plataforma de previsão de produtividade e inteligência agrícola.</p>
           <div class="links">
-            <a class="button" href="https://play.google.com/store/apps/details?id=com.agrointeligencia.app&amp;hl=pt" target="_blank" rel="noopener noreferrer">Baixar na Google Play ↗</a>
-            <a class="text-link" href="https://agro.engsoft7.com.br">Abrir plataforma web</a>
+            <a class="button" href="https://play.google.com/store/apps/details?id=com.agrointeligencia.app&amp;hl=pt" target="_blank" rel="noopener noreferrer">Baixar</a>
+            <a class="text-link" href="https://agro.engsoft7.com.br">Plataforma ›</a>
           </div>
         </article>
       </div>
-      <p class="section-copy">Acompanhe a página oficial do desenvolvedor para encontrar os aplicativos publicados e novidades.</p>
-      <a class="text-link" href="https://play.google.com/store/apps/developer?id=Engsoft7&amp;hl=pt" target="_blank" rel="noopener noreferrer">Ver todos os aplicativos da Engsoft7 na Google Play ↗</a>
+
+      <div class="oss-footer">
+        <a class="text-link" href="https://play.google.com/store/apps/developer?id=Engsoft7&amp;hl=pt" target="_blank" rel="noopener noreferrer">Ver página oficial na Google Play ›</a>
+      </div>
     </section>
 
     <section id="projetos" aria-labelledby="titulo-projetos">
-      <div class="section-heading">
-        <p class="eyebrow">Plataformas e iniciativas</p>
-        <h2 id="titulo-projetos">Projetos em destaque</h2>
+      <div class="section-head">
+        <p class="eyebrow">Plataformas &amp; Engenharia</p>
+        <h2 id="titulo-projetos">Projetos em destaque.</h2>
+        <p class="section-copy">Sistemas completos com código aberto, APIs e demonstrações ao vivo.</p>
       </div>
-      <article class="card project-card">
-        <div class="project-layout">
+
+      <div class="showcase-stack">
+        <article class="showcase agro">
           <div>
-            <span class="tag">Projeto em destaque · Produto técnico independente</span>
+            <p class="eyebrow">Ciência de Dados · Agricultura</p>
             <h3>AgroInteligência</h3>
-            <p class="section-copy">Uma solução digital voltada à agricultura e à inteligência de dados. Reúne plataforma web, serviço de API, aplicativo Android e código-fonte público em um projeto com evolução própria.</p>
+            <p>Plataforma aberta para previsão municipal da produtividade da soja com Aprendizado de Máquina, integrando IBGE, MODIS, CHIRPS, ERA5-Land e MapBiomas.</p>
             <div class="links">
-              <a class="button" href="https://agro.engsoft7.com.br">Acessar plataforma ↗</a>
-              <a class="button secondary" href="https://play.google.com/store/apps/details?id=com.agrointeligencia.app&amp;hl=pt" target="_blank" rel="noopener noreferrer">Aplicativo Android ↗</a>
+              <a class="button" href="https://agro.engsoft7.com.br">Acessar plataforma</a>
+              <a class="text-link" href="https://github.com/engsoft7/agrointeligencia" target="_blank" rel="noopener noreferrer">Código-fonte ›</a>
+              <a class="text-link" href="https://api.engsoft7.com.br/api/health" target="_blank" rel="noopener noreferrer">Status da API ›</a>
             </div>
           </div>
           <div>
-            <div class="project-points">
-              <div class="project-point"><strong>Plataforma web</strong>Painel de acesso</div>
-              <div class="project-point"><strong>API</strong>Serviços de dados</div>
-              <div class="project-point"><strong>Android</strong>Aplicativo móvel</div>
-              <div class="project-point"><strong>Repositório</strong>Código e documentação</div>
+            <div class="spec-grid">
+              <div class="spec"><strong>Painel Web</strong><span>Análise interativa</span></div>
+              <div class="spec"><strong>API REST</strong><span>Serviços de dados</span></div>
+              <div class="spec"><strong>Android</strong><span>App na Google Play</span></div>
+              <div class="spec"><strong>Pesquisa</strong><span>DOI no Zenodo</span></div>
             </div>
-            <div class="links">
-              <a class="text-link" href="https://api.engsoft7.com.br/api/health" target="_blank" rel="noopener noreferrer">Verificar API ↗</a>
-              <a class="text-link" href="https://github.com/engsoft7/agrointeligencia" target="_blank" rel="noopener noreferrer">Código-fonte ↗</a>
-              <a class="text-link" href="https://doi.org/10.5281/zenodo.21285918" target="_blank" rel="noopener noreferrer">DOI e versões arquivadas ↗</a>
-            </div>
+            <a class="text-link" href="https://doi.org/10.5281/zenodo.21285918" target="_blank" rel="noopener noreferrer">Versões arquivadas (DOI) ›</a>
           </div>
-        </div>
-      </article>
+        </article>
 
-      <article class="card project-card" style="margin-top:20px">
-        <div class="project-layout">
+        <article class="showcase pulse">
           <div>
-            <span class="tag">Projeto em destaque · Monitoramento Full-Stack</span>
+            <p class="eyebrow">Full-Stack · Observabilidade</p>
             <h3>PulseWatch</h3>
-            <p class="section-copy">Monitor de disponibilidade (uptime) e página de status pública em tempo real. Combina backend Python + SQLite (modo WAL), worker de checagens HTTP, cálculo de SLA/P95, alertas via webhooks e eventos SSE.</p>
+            <p>Monitor de disponibilidade (uptime) e Status Page pública em tempo real. Backend Python + SQLite WAL sem dependências, latência P95, webhooks e eventos SSE.</p>
             <div class="links">
-              <a class="button" href="https://engsoft7.com.br/pulsewatch/">Abrir Live Demo ↗</a>
-              <a class="button secondary" href="https://engsoft7.com.br/pulsewatch/status.html">Status Page ↗</a>
+              <a class="button" href="https://engsoft7.com.br/pulsewatch/">Abrir Live Demo</a>
+              <a class="button secondary" href="https://engsoft7.com.br/pulsewatch/status.html">Status Page</a>
+              <a class="text-link" href="https://github.com/engsoft7/pulsewatch" target="_blank" rel="noopener noreferrer">GitHub ›</a>
             </div>
           </div>
           <div>
-            <div class="project-points">
-              <div class="project-point"><strong>Dashboard</strong>Heartbeats e P95</div>
-              <div class="project-point"><strong>Tempo real</strong>Server-Sent Events</div>
-              <div class="project-point"><strong>Alertas</strong>Discord, Slack e JSON</div>
-              <div class="project-point"><strong>Portável</strong>Python + SQLite + Docker</div>
-            </div>
-            <div class="links">
-              <a class="text-link" href="https://github.com/engsoft7/pulsewatch" target="_blank" rel="noopener noreferrer">Código-fonte ↗</a>
+            <div class="spec-grid">
+              <div class="spec"><strong>Tempo real</strong><span>Server-Sent Events</span></div>
+              <div class="spec"><strong>SLA &amp; P95</strong><span>45 heartbeats visuais</span></div>
+              <div class="spec"><strong>Alertas</strong><span>Discord, Slack e JSON</span></div>
+              <div class="spec"><strong>Zero deps</strong><span>Python + SQLite + Docker</span></div>
             </div>
           </div>
-        </div>
-      </article>
+        </article>
+      </div>
 
-      <div style="margin-top:36px">
-        <div class="section-heading">
-          <p class="eyebrow">Código aberto · Atualização automática</p>
-          <h3 style="font-size:1.35rem; margin:0">Outros projetos públicos no GitHub</h3>
-          <div class="filter-pills" id="github-filter-pills" role="tablist" aria-label="Filtrar projetos por categoria">
-            <button class="filter-pill active" type="button" data-cat="all">Todos</button>
-            <button class="filter-pill" type="button" data-cat="android">Android</button>
-            <button class="filter-pill" type="button" data-cat="python">Python &amp; IA</button>
-            <button class="filter-pill" type="button" data-cat="other">Web &amp; Sistemas</button>
+      <div class="oss-head">
+        <div>
+          <p class="eyebrow" style="margin-bottom:4px">Código aberto</p>
+          <h3>Mais projetos no GitHub</h3>
+        </div>
+        <div class="segmented" id="github-filter-pills" role="tablist" aria-label="Filtrar projetos por categoria">
+          <button class="filter-pill active" type="button" data-cat="all">Todos</button>
+          <button class="filter-pill" type="button" data-cat="android">Android</button>
+          <button class="filter-pill" type="button" data-cat="python">Python &amp; IA</button>
+          <button class="filter-pill" type="button" data-cat="other">Web &amp; Sistemas</button>
+        </div>
+      </div>
+
+      <div class="oss-grid" id="github-repos-grid">
+        <article class="oss-card">
+          <span class="oss-tag">HTML · Fitness</span>
+          <h4>calistenia-pro</h4>
+          <p>App de treino calistênico para treinar em casa, sem equipamentos nem academia.</p>
+          <div class="links">
+            <a class="text-link" href="https://engsoft7.com.br/calistenia-pro/">Acessar ›</a>
+            <a class="text-link" href="https://github.com/engsoft7/calistenia-pro" target="_blank" rel="noopener noreferrer">GitHub ›</a>
           </div>
-        </div>
-        <div class="resource-grid" id="github-repos-grid">
-          <article class="resource">
-            <span class="tag">Mobile · Fitness</span>
-            <h3>calistenia-pro</h3>
-            <p>App de treino calistênico para treinar em casa, sem equipamentos nem academia.</p>
-            <div class="links">
-              <a class="text-link" href="https://engsoft7.com.br/calistenia-pro/">Acessar ↗</a>
-              <a class="text-link" href="https://github.com/engsoft7/calistenia-pro" target="_blank" rel="noopener noreferrer">Ver no GitHub ↗</a>
-            </div>
-          </article>
-          <article class="resource">
-            <span class="tag">Android</span>
-            <h3>callblocker</h3>
-            <p>Bloqueador de chamadas e discador completo para Android, focado em minimalismo e desempenho.</p>
-            <div class="links">
-              <a class="text-link" href="https://github.com/engsoft7/callblocker" target="_blank" rel="noopener noreferrer">Ver no GitHub ↗</a>
-            </div>
-          </article>
-          <article class="resource">
-            <span class="tag">Python · IA</span>
-            <h3>gpt-do-agro</h3>
-            <p>Script em Python para consultar LLMs com foco em agricultura.</p>
-            <div class="links">
-              <a class="text-link" href="https://github.com/engsoft7/gpt-do-agro" target="_blank" rel="noopener noreferrer">Ver no GitHub ↗</a>
-            </div>
-          </article>
-          <article class="resource">
-            <span class="tag">C# · Windows</span>
-            <h3>windows-speed-up</h3>
-            <p>Daemon de otimização de desempenho do Windows escrito em C#.</p>
-            <div class="links">
-              <a class="text-link" href="https://github.com/engsoft7/windows-speed-up" target="_blank" rel="noopener noreferrer">Ver no GitHub ↗</a>
-            </div>
-          </article>
-          <article class="resource">
-            <span class="tag">Python · KDE</span>
-            <h3>calculadora-kde</h3>
-            <p>Calculadora simples para KDE Neon/Ubuntu em Python 3 e PyQt5, com tema Catppuccin Mocha.</p>
-            <div class="links">
-              <a class="text-link" href="https://github.com/engsoft7/calculadora-kde" target="_blank" rel="noopener noreferrer">Ver no GitHub ↗</a>
-            </div>
-          </article>
-          <article class="resource">
-            <span class="tag">Shell · Linux</span>
-            <h3>nbfc-predator-installer</h3>
-            <p>Configuração do NoteBook FanControl (NBFC) para o Acer Predator Helios 300 G3-572.</p>
-            <div class="links">
-              <a class="text-link" href="https://github.com/engsoft7/nbfc-predator-installer" target="_blank" rel="noopener noreferrer">Ver no GitHub ↗</a>
-            </div>
-          </article>
-        </div>
-        <div class="links" style="margin-top:16px">
-          <button class="button secondary" id="github-repos-more" type="button" style="display:none">Ver mais projetos</button>
-          <a class="text-link" href="https://github.com/engsoft7?tab=repositories" target="_blank" rel="noopener noreferrer">Explorar todos no GitHub ↗</a>
-        </div>
+        </article>
+        <article class="oss-card">
+          <span class="oss-tag">Kotlin · Android</span>
+          <h4>callblocker</h4>
+          <p>Bloqueador de chamadas e discador completo para Android, focado em minimalismo e desempenho.</p>
+          <div class="links"><a class="text-link" href="https://github.com/engsoft7/callblocker" target="_blank" rel="noopener noreferrer">GitHub ›</a></div>
+        </article>
+        <article class="oss-card">
+          <span class="oss-tag">Python · IA</span>
+          <h4>gpt-do-agro</h4>
+          <p>Script em Python para consultar LLMs com foco em agricultura.</p>
+          <div class="links"><a class="text-link" href="https://github.com/engsoft7/gpt-do-agro" target="_blank" rel="noopener noreferrer">GitHub ›</a></div>
+        </article>
+        <article class="oss-card">
+          <span class="oss-tag">C# · Windows</span>
+          <h4>windows-speed-up</h4>
+          <p>Daemon de otimização de desempenho do Windows escrito em C#.</p>
+          <div class="links"><a class="text-link" href="https://github.com/engsoft7/windows-speed-up" target="_blank" rel="noopener noreferrer">GitHub ›</a></div>
+        </article>
+        <article class="oss-card">
+          <span class="oss-tag">Python · KDE</span>
+          <h4>calculadora-kde</h4>
+          <p>Calculadora simples para KDE Neon/Ubuntu em Python 3 e PyQt5, com tema Catppuccin Mocha.</p>
+          <div class="links"><a class="text-link" href="https://github.com/engsoft7/calculadora-kde" target="_blank" rel="noopener noreferrer">GitHub ›</a></div>
+        </article>
+        <article class="oss-card">
+          <span class="oss-tag">Shell · Linux</span>
+          <h4>nbfc-predator-installer</h4>
+          <p>Configuração do NoteBook FanControl (NBFC) para o Acer Predator Helios 300 G3-572.</p>
+          <div class="links"><a class="text-link" href="https://github.com/engsoft7/nbfc-predator-installer" target="_blank" rel="noopener noreferrer">GitHub ›</a></div>
+        </article>
+      </div>
+
+      <div class="oss-footer">
+        <button class="button secondary" id="github-repos-more" type="button" style="display:none">Ver mais projetos</button>
+        <a class="text-link" href="https://github.com/engsoft7?tab=repositories" target="_blank" rel="noopener noreferrer">Explorar todos no GitHub ›</a>
       </div>
     </section>
 
-    <section id="documentacao" aria-labelledby="titulo-documentacao">
-      <div class="section-heading">
-        <p class="eyebrow">Suporte e transparência</p>
-        <h2 id="titulo-documentacao">Documentação e políticas</h2>
-      </div>
-      <div class="docs-bar">
+    <section id="documentacao" aria-labelledby="titulo-documentacao" style="padding-top: 24px;">
+      <div class="strip">
         <div class="docs-group">
-          <span class="docs-label">GPS Marcador</span>
-          <a class="text-link" href="https://engsoft7.github.io/GPS-marcador-de-pontos/">Manual ↗</a>
-          <a class="text-link" href="https://engsoft7.github.io/GPS-marcador-de-pontos/privacidade.html">Privacidade (PT) ↗</a>
-          <a class="text-link" href="https://engsoft7.github.io/GPS-marcador-de-pontos/privacy.html">Privacy (EN) ↗</a>
+          <span class="docs-label" id="titulo-documentacao">GPS Marcador</span>
+          <a class="text-link" href="https://engsoft7.github.io/GPS-marcador-de-pontos/">Manual ›</a>
+          <a class="text-link" href="https://engsoft7.github.io/GPS-marcador-de-pontos/privacidade.html">Privacidade (PT) ›</a>
+          <a class="text-link" href="https://engsoft7.github.io/GPS-marcador-de-pontos/privacy.html">Privacy (EN) ›</a>
         </div>
         <div class="docs-group">
           <span class="docs-label">CalcDroid</span>
-          <a class="text-link" href="https://engsoft7.github.io/CalcDroid/privacy-policy.html">Privacidade ↗</a>
+          <a class="text-link" href="https://engsoft7.github.io/CalcDroid/privacy-policy.html">Privacidade ›</a>
         </div>
         <div class="docs-group">
-          <span class="docs-label">Transparência</span>
-          <a class="text-link" href="/app-ads.txt">app-ads.txt ↗</a>
+          <span class="docs-label">Publicidade</span>
+          <a class="text-link" href="/app-ads.txt">app-ads.txt ›</a>
         </div>
       </div>
     </section>
 
-    <section id="sobre" aria-labelledby="titulo-sobre">
-      <div class="section-heading">
-        <p class="eyebrow">Quem somos</p>
-        <h2 id="titulo-sobre">Sobre a Engsoft7</h2>
+    <section id="sobre" aria-labelledby="titulo-sobre" style="padding-top: 24px;">
+      <div class="about-grid">
+        <article class="tile">
+          <span class="tile-kicker">Sobre</span>
+          <h3 id="titulo-sobre">Engsoft7</h3>
+          <p style="margin-bottom:0">Iniciativa independente dedicada à criação de aplicativos Android, plataformas web e soluções digitais com foco em simplicidade, código limpo e utilidade real.</p>
+        </article>
+        <article class="tile" id="contato">
+          <span class="tile-kicker">Contato</span>
+          <h3>Fale com a gente</h3>
+          <p>Dúvidas, suporte sobre os aplicativos ou propostas de colaboração.</p>
+          <div class="links">
+            <a class="button" href="mailto:maycon.engineer@gmail.com">Enviar e-mail</a>
+            <a class="text-link" href="https://github.com/engsoft7" target="_blank" rel="noopener noreferrer">GitHub ›</a>
+          </div>
+        </article>
       </div>
-      <p class="section-copy">A Engsoft7 é uma iniciativa independente de desenvolvimento e publicação de aplicativos Android e soluções digitais. Cada produto mantém seus próprios canais oficiais, documentação e informações de suporte. Este portal reúne os projetos e funciona como ponto central de acesso às plataformas e aos aplicativos da Engsoft7.</p>
-    </section>
-
-    <section id="contato" aria-labelledby="titulo-contato">
-      <div class="section-heading">
-        <p class="eyebrow">Suporte e parcerias</p>
-        <h2 id="titulo-contato">Contato</h2>
-      </div>
-      <article class="resource contact">
-        <div><h3>Fale com a Engsoft7</h3><p>Dúvidas, sugestões ou propostas relacionadas aos aplicativos e projetos.</p></div>
-        <a class="text-link email" href="mailto:maycon.engineer@gmail.com">maycon.engineer@gmail.com</a>
-      </article>
     </section>
   </main>
 
   <footer>
     <div class="container">
-      <span>© <span id="year">2026</span> Engsoft7. Todos os direitos reservados.</span>
-      <span><a class="text-link" href="https://github.com/engsoft7" target="_blank" rel="noopener noreferrer">GitHub</a> · <a class="text-link" href="https://play.google.com/store/apps/developer?id=Engsoft7&amp;hl=pt" target="_blank" rel="noopener noreferrer">Google Play</a> · <a class="text-link" href="mailto:maycon.engineer@gmail.com">Contato</a></span>
+      <span>Copyright © <span id="year">2026</span> Engsoft7. Todos os direitos reservados.</span>
+      <div class="links" style="gap:18px">
+        <a href="https://github.com/engsoft7" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://play.google.com/store/apps/developer?id=Engsoft7&amp;hl=pt" target="_blank" rel="noopener noreferrer">Google Play</a>
+        <a href="mailto:maycon.engineer@gmail.com">maycon.engineer@gmail.com</a>
+      </div>
     </div>
   </footer>
+
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
+
     (() => {
       const root = document.body;
       const button = document.getElementById("theme-toggle");
@@ -493,9 +779,9 @@
       const apply = (theme) => {
         const light = theme === "light";
         root.dataset.theme = light ? "light" : "dark";
-        button.textContent = light ? "🌙 Tema escuro" : "☀️ Tema claro";
+        button.textContent = light ? "Escuro" : "Claro";
         button.setAttribute("aria-pressed", String(light));
-        meta.setAttribute("content", light ? "#f4f7f5" : "#0b1220");
+        meta.setAttribute("content", light ? "#ffffff" : "#000000");
       };
       apply(saved || (prefersLight ? "light" : "dark"));
       button.addEventListener("click", () => {
@@ -504,6 +790,7 @@
         try { localStorage.setItem("engsoft7-theme", next); } catch {}
       });
     })();
+
     (() => {
       const grid = document.getElementById("github-repos-grid");
       const moreBtn = document.getElementById("github-repos-more");
@@ -523,16 +810,16 @@
         const stars = r.stargazers_count > 0 ? ` · ★ ${r.stargazers_count}` : "";
         const desc = esc(r.description || "Projeto público no GitHub da Engsoft7.");
         const demo = r.homepage && /^https?:\/\//i.test(r.homepage)
-          ? `<a class="text-link" href="${esc(r.homepage)}" target="_blank" rel="noopener noreferrer">Acessar ↗</a>`
+          ? `<a class="text-link" href="${esc(r.homepage)}" target="_blank" rel="noopener noreferrer">Acessar ›</a>`
           : "";
         return `
-          <article class="resource">
-            <span class="tag">${lang}${stars}</span>
-            <h3>${esc(r.name)}</h3>
+          <article class="oss-card">
+            <span class="oss-tag">${lang}${stars}</span>
+            <h4>${esc(r.name)}</h4>
             <p>${desc}</p>
             <div class="links">
               ${demo}
-              <a class="text-link" href="${esc(r.html_url)}" target="_blank" rel="noopener noreferrer">Ver no GitHub ↗</a>
+              <a class="text-link" href="${esc(r.html_url)}" target="_blank" rel="noopener noreferrer">GitHub ›</a>
             </div>
           </article>
         `;
@@ -549,7 +836,7 @@
             const visible = expanded ? filtered : filtered.slice(0, 6);
             grid.innerHTML = visible.length
               ? visible.map(renderCard).join("")
-              : `<article class="resource"><p>Nenhum projeto nesta categoria no momento.</p></article>`;
+              : `<article class="oss-card"><p style="margin:0">Nenhum projeto nesta categoria.</p></article>`;
             if (moreBtn) {
               if (filtered.length > 6) {
                 moreBtn.style.display = "inline-flex";
@@ -575,9 +862,10 @@
         })
         .catch(() => {});
     })();
+
     (() => {
       if (!("IntersectionObserver" in window)) return;
-      const targets = document.querySelectorAll("main section:not(#inicio), .product-card, .project-card");
+      const targets = document.querySelectorAll(".tile, .showcase, .strip");
       targets.forEach((el) => el.classList.add("reveal"));
       const revObs = new IntersectionObserver((entries) => {
         entries.forEach((e) => {
@@ -586,7 +874,7 @@
             revObs.unobserve(e.target);
           }
         });
-      }, { threshold: 0.08, rootMargin: "0px 0px -30px 0px" });
+      }, { threshold: 0.08, rootMargin: "0px 0px -24px 0px" });
       targets.forEach((el) => revObs.observe(el));
 
       const navLinks = [...document.querySelectorAll('.nav-links a[href^="#"]')];
