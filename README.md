@@ -22,6 +22,8 @@ Este repositório publica uma página estática e responsiva pelo GitHub Pages, 
 - `CNAME` — domínio personalizado do GitHub Pages.
 - `sitemap.xml` e `robots.txt` — indexação e rastreamento.
 - `app-ads.txt` — declaração de vendedores autorizados para publicidade.
+- `.well-known/assetlinks.json` — vínculo com o app Android Calistenia, para ele abrir sem a barra do navegador.
+- `.nojekyll` — faz o GitHub Pages publicar a pasta `.well-known`.
 - `favicon.*`, `apple-touch-icon.png`, `icon-*.png` e `site.webmanifest` — identidade e instalação do portal.
 - `apps/` — imagens dos aplicativos.
 
